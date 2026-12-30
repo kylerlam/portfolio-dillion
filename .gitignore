@@ -38,3 +38,34 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 .content-collections
+
+# Atlas dev-project: private attachments stay out of Git
+/docs/attachments/
+
+# Atlas 本地備份補充：大容量媒體（影片、音訊、磁碟映像、安裝包）
+*.[mM][pP]4
+*.[mM][oO][vV]
+*.[mM]4[vV]
+*.[mM][kK][vV]
+*.[aA][vV][iI]
+*.[wW][eE][bB][mM]
+*.[wW][mM][vV]
+*.[fF][lL][vV]
+*.[mM][pP][gG]
+*.[mM][pP][eE][gG]
+*.3[gG][pP]
+*.[mM][pP]3
+*.[mM]4[aA]
+*.[wW][aA][vV]
+*.[fF][lL][aA][cC]
+*.[aA][aA][cC]
+*.[aA][iI][fF][fF]
+*.[aA][iI][fF]
+*.[oO][gG][gG]
+*.[oO][pP][uU][sS]
+*.[wW][mM][aA]
+*.[dD][mM][gG]
+*.[iI][sS][oO]
+*.[pP][kK][gG]
+*.[iI][pP][aA]
+*.[aA][pP][kK]

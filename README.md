@@ -1,47 +1,30 @@
-<div align="center">
-<img alt="Portfolio" src="https://github.com/dillionverma/portfolio/assets/16860528/57ffca81-3f0a-4425-b31d-094f61725455" width="90%">
-</div>
+# Portfolio Dillion（Kyler 的個人作品集專案）
 
-# Portfolio [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fdillionverma%2Fportfolio)
+基於 [magicuidesign/portfolio](https://github.com/magicuidesign/portfolio)（Next.js 16 ＋ Tailwind CSS v4）進行插件化二次開發的個人作品集網站。
 
-Built with next.js, [shadcn/ui](https://ui.shadcn.com/), and [magic ui](https://magicui.design/), deployed on Vercel.
+- 正式網址：https://kylerlam.github.io
+- 需求文件：[docs/PRD.md](docs/PRD.md)
+- 上游倉庫：https://github.com/magicuidesign/portfolio（MIT License）
 
-# Features
+## 分支約定
 
-- Setup only takes a few minutes by editing the [single config file](./src/data/resume.tsx)
-- Built using Next.js 14, React, Typescript, Shadcn/UI, TailwindCSS, Framer Motion, Magic UI
-- Includes a blog
-- Responsive for different devices
-- Optimized for Next.js and Vercel
+- `main`：上游原作者純淨版（絕不手動修改，用於 GitHub 一鍵 Sync fork）。
+- `personal`：個人正式開發分支，包含外掛功能與個人資料；推送後由 GitHub Actions 自動建置靜態成品並跨倉發佈至 `kylerlam/kylerlam.github.io`。
 
-# Getting Started Locally
+## 二次開發外掛功能
 
-1. Clone this repository to your local machine:
+- **簡／繁／英三語切換**（`src/features/i18n/`）：自動偵測語系、`localStorage` 持久化，涵蓋首頁、底部 Dock 與 `/blog`。
+- **全站背景壁紙定期輪換**（`src/features/wallpaper/`）：把精選壁紙放進 `public/wallpapers/`，透過 `wallpaper-config.ts` 設定更換週期（`daily` / `weekly` / `monthly`）與模式（`sequential` / `random` / `fixed`），並以固定半透明遮罩＋毛玻璃主容器確保全設備清晰可讀。
+- **獨立個人資料檔**（`src/data/kyler-resume.tsx`）：個人簡介、學歷、項目與興趣集中管理，若要複用本分支只需替換此資料檔與 `public/` 圖片。
 
-   ```bash
-   git clone https://github.com/dillionverma/portfolio
-   ```
+## 本地開發與建置
 
-2. Move to the cloned directory
+```sh
+npm install
+npm run dev
+npm run build
+```
 
-   ```bash
-   cd portfolio
-   ```
+## 致謝
 
-3. Install dependencies:
-
-   ```bash
-   pnpm install
-   ```
-
-4. Start the local Server:
-
-   ```bash
-   pnpm dev
-   ```
-
-5. Open the [Config file](./src/data/resume.tsx) and make changes
-
-# License
-
-Licensed under the [MIT license](https://github.com/dillionverma/portfolio/blob/main/LICENSE.md).
+本專案衍生自 Dillion Verma 製作的 [magicuidesign/portfolio](https://github.com/magicuidesign/portfolio)，沿用原專案 [LICENSE](LICENSE)（MIT）。
