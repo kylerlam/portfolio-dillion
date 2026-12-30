@@ -31,9 +31,9 @@ export interface WallpaperConfig {
 
 export const WALLPAPER_CONFIG: WallpaperConfig = {
   isEnabled: true,
-  mode: "sequential",
+  mode: "fixed",
   period: "weekly",
-  fixedFilename: null,
+  fixedFilename: "jonatan-pie-h8nxGssjQXs-unsplash.jpg",
   seed: "kyler-portfolio-wallpapers-v1",
   timeZoneOffsetHours: 8,
   overlayTone: "auto",
