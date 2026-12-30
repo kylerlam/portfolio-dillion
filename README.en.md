@@ -4,7 +4,7 @@
 
 A modular personal portfolio forked from [magicuidesign/portfolio](https://github.com/magicuidesign/portfolio) (Next.js 16 + Tailwind CSS v4), extended with isolated feature plugins and cross-repository static deployment.
 
-- Live Site: https://kylerlam.github.io
+- Live Site: https://www.kylermaker.com
 - Product Spec (PRD): [docs/PRD.md](docs/PRD.md)
 - Upstream Repository: https://github.com/magicuidesign/portfolio (MIT License)
 

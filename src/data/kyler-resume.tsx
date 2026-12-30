@@ -10,7 +10,7 @@ import { HomeIcon, NotebookIcon } from "lucide-react";
 export const KYLER_DATA = {
   name: "Kyler Lam",
   initials: "KL",
-  url: "https://kylerlam.github.io",
+  url: "https://www.kylermaker.com",
   location: "Hong Kong",
   locationLink: "https://www.google.com/maps/place/hongkong",
   description:

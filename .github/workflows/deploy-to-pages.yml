@@ -42,5 +42,6 @@ jobs:
           external_repository: kylerlam/kylerlam.github.io
           publish_branch: main
           publish_dir: ./out
+          cname: www.kylermaker.com
           force_orphan: true
           commit_message: "chore(pages): deploy portfolio-dillion personal build（自動發佈個人作品集靜態成品）"

@@ -4,7 +4,7 @@
 
 基于 [magicuidesign/portfolio](https://github.com/magicuidesign/portfolio)（Next.js 16 + Tailwind CSS v4）进行插件化二次开发的个人作品集网站。
 
-- 正式网址：https://kylerlam.github.io
+- 正式网址：https://www.kylermaker.com
 - 需求文档：[docs/PRD.md](docs/PRD.md)
 - 上游仓库：https://github.com/magicuidesign/portfolio（MIT License）
 

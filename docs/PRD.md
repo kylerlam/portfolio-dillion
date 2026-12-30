@@ -2,7 +2,7 @@
 
 > 版本：v0.2　·　更新：2026-12-30　·　負責人：Kyler
 > 倉庫：https://github.com/kylerlam/portfolio-dillion.git（上游：`magicuidesign/portfolio`）
-> 發佈目標：https://kylerlam.github.io（透過 GitHub Actions 跨倉發佈至 `kylerlam/kylerlam.github.io` 的 `main`）
+> 發佈目標：https://www.kylermaker.com（透過 GitHub Actions 跨倉發佈至 `kylerlam/kylerlam.github.io` 的 `main`）
 
 ## 1. 背景
 
