@@ -75,7 +75,7 @@
 ## 8. 視覺與品牌
 
 - 配色：沿用 Magic UI 淺色／深色雙主題令牌；搭配「固定半透明遮罩 ＋ 毛玻璃卡片容器」，確保換圖始終清晰可讀。
-- 圖片位清單：
+- 圖片位清單（詳細尺寸與格式規範見 [docs/features/wallpaper.md](features/wallpaper.md)）：
   - `IMG-01`：`public/wallpapers/` 全站背景壁紙庫（精選 5–10 張橫向高解析靜態圖，等比覆蓋適配所有設備）
   - `IMG-02`：`public/me.jpg` 個人頭像、`public/bu.png` / `Kaplan.jpg` / `IVE.png` 校徽、`public/icons/*.svg` 興趣圖示
 
