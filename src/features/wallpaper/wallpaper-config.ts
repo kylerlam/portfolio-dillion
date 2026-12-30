@@ -46,8 +46,8 @@ export const WALLPAPER_CONFIG: WallpaperConfig = {
   mode: "fixed",
   period: "weekly",
   fixedFilename: {
-    light: "Gemini_Generated_Image_5cdba9c1ab8ad45d.jpeg",
-    dark: "jonatan-pie-h8nxGssjQXs-unsplash.jpg",
+    light: "pexels-anna-nekrashevich-8516776.jpg",
+    dark: "pexels-mahdibafande-14128008.jpg",
   },
   seed: "kyler-portfolio-wallpapers-v1",
   timeZoneOffsetHours: 8,
