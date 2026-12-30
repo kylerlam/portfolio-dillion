@@ -74,8 +74,8 @@ export default function RootLayout({
           <LanguageProvider>
             <TooltipProvider delayDuration={0}>
               <WallpaperBackground wallpapers={wallpapers} />
-              <div className="relative z-10 mx-auto my-4 max-w-2xl px-3 pb-24 sm:my-10 sm:px-0">
-                <div className="wallpaper-glass-shell rounded-3xl px-6 py-10 sm:px-10 sm:py-14">
+              <div className="relative z-10 mx-auto max-w-2xl px-3 pt-4 pb-24 sm:px-0 sm:pt-10">
+                <div className="wallpaper-glass-shell rounded-3xl px-6 pt-8 pb-6 sm:px-10 sm:pt-14 sm:pb-8">
                   {children}
                 </div>
               </div>
