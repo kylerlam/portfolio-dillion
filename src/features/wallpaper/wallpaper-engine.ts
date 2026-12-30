@@ -1,6 +1,8 @@
 import type {
   WallpaperConfig,
+  WallpaperFixedSelection,
   WallpaperRotationPeriod,
+  WallpaperTheme,
 } from "./wallpaper-config";
 
 const MS_PER_DAY = 86_400_000;
@@ -22,6 +24,30 @@ function createSeededRng(seed: number): () => number {
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
+}
+
+function resolveFixedWallpaper(
+  wallpapers: readonly string[],
+  fixedFilename: WallpaperFixedSelection,
+  theme: WallpaperTheme
+): string | null {
+  if (!fixedFilename) return null;
+
+  const candidates =
+    typeof fixedFilename === "string"
+      ? [fixedFilename]
+      : theme === "dark"
+        ? [fixedFilename.dark, fixedFilename.light]
+        : [fixedFilename.light, fixedFilename.dark];
+
+  for (const candidate of candidates) {
+    if (!candidate) continue;
+    const expectedPath = `/wallpapers/${candidate}`;
+    if (wallpapers.includes(expectedPath)) {
+      return expectedPath;
+    }
+  }
+  return null;
 }
 
 /**
@@ -50,21 +76,26 @@ export function getPeriodIndex(
 }
 
 /**
- * Selects the single active wallpaper path for the current period.
+ * Selects the single active wallpaper path for the current period and theme.
  */
 export function selectActiveWallpaper(
   wallpapers: readonly string[],
   config: WallpaperConfig,
-  now: Date = new Date()
+  now: Date = new Date(),
+  theme: WallpaperTheme = "light"
 ): string | null {
   if (!config.isEnabled || wallpapers.length === 0) {
     return null;
   }
 
-  if (config.mode === "fixed" && config.fixedFilename) {
-    const expectedPath = `/wallpapers/${config.fixedFilename}`;
-    if (wallpapers.includes(expectedPath)) {
-      return expectedPath;
+  if (config.mode === "fixed") {
+    const fixedPath = resolveFixedWallpaper(
+      wallpapers,
+      config.fixedFilename,
+      theme
+    );
+    if (fixedPath) {
+      return fixedPath;
     }
   }
 

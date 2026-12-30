@@ -8,7 +8,7 @@
 2. 如需調整輪換規則，編輯 `src/features/wallpaper/wallpaper-config.ts`：
    - `mode`：`"sequential"`（按檔名順序）／`"random"`（固定種子隨機，同週期所有訪客看同一張）／`"fixed"`（手動鎖定單張）
    - `period`：`"daily"`（每天）／`"weekly"`（每週一，預設）／`"monthly"`（每月）
-   - `fixedFilename`：僅 `mode: "fixed"` 時填檔名（例如 `"01-mountain.webp"`）
+   - `fixedFilename`：僅 `mode: "fixed"` 時使用；可填單一檔名（黑白共用），或填 `{ light: "淺色圖", dark: "深色圖" }` 隨深淺色模式自動切換
    - `overlayTone`：`"auto"`（跟隨深淺主題，預設）／`"light"`／`"dark"`
    - `timeZoneOffsetHours`：換日／換週基準時區（預設 `8`，即 `UTC+8`）
 3. 在 `personal` 分支提交並 `git push origin personal`，GitHub Actions 約 1 分鐘內自動建置並更新 `https://kylerlam.github.io/`。
