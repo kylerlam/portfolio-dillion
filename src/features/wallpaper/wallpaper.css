@@ -29,49 +29,52 @@
 .wallpaper-overlay--light {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(248, 250, 252, 0.42) 100%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(248, 250, 252, 0.22) 100%
   );
 }
 
 .wallpaper-overlay--dark {
   background: linear-gradient(
     180deg,
-    rgba(9, 11, 18, 0.48) 0%,
-    rgba(9, 11, 18, 0.64) 100%
+    rgba(9, 11, 18, 0.34) 0%,
+    rgba(9, 11, 18, 0.48) 100%
   );
 }
 
 .wallpaper-overlay--auto {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.28) 0%,
-    rgba(248, 250, 252, 0.42) 100%
+    rgba(255, 255, 255, 0.14) 0%,
+    rgba(248, 250, 252, 0.22) 100%
   );
 }
 
 .dark .wallpaper-overlay--auto {
   background: linear-gradient(
     180deg,
-    rgba(9, 11, 18, 0.48) 0%,
-    rgba(9, 11, 18, 0.64) 100%
+    rgba(9, 11, 18, 0.34) 0%,
+    rgba(9, 11, 18, 0.48) 100%
   );
 }
 
+/* Keep vendor prefix BEFORE standard property so LightningCSS preserves both for Safari and Chrome. */
 .wallpaper-glass-shell {
-  background-color: color-mix(in oklch, var(--background) 78%, transparent);
-  backdrop-filter: blur(22px) saturate(155%);
-  -webkit-backdrop-filter: blur(22px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.48);
+  background-color: rgba(255, 255, 255, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.56);
   box-shadow:
     0 20px 60px -24px rgba(15, 23, 42, 0.22),
-    inset 0 1px 0 rgba(255, 255, 255, 0.55);
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .dark .wallpaper-glass-shell {
-  background-color: color-mix(in oklch, var(--background) 76%, transparent);
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(18, 19, 24, 0.72);
+  -webkit-backdrop-filter: blur(20px) saturate(155%);
+  backdrop-filter: blur(20px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
-    0 24px 64px -20px rgba(0, 0, 0, 0.55),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 24px 64px -20px rgba(0, 0, 0, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.09);
 }
