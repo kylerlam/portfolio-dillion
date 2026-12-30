@@ -1,0 +1,46 @@
+name: Deploy to GitHub Pages (kylerlam.github.io)
+
+on:
+  push:
+    branches:
+      - personal
+  workflow_dispatch:
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build static site
+        run: pnpm run build
+
+      - name: Prepare showcase README and disable Jekyll
+        run: |
+          cp .github/pages-readme.md out/README.md
+          touch out/.nojekyll
+
+      - name: Deploy static output to kylerlam.github.io
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          deploy_key: ${{ secrets.PAGES_DEPLOY_KEY }}
+          external_repository: kylerlam/kylerlam.github.io
+          publish_branch: main
+          publish_dir: ./out
+          force_orphan: true
+          commit_message: "chore(pages): deploy portfolio-dillion personal build（自動發佈個人作品集靜態成品）"
