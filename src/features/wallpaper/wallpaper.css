@@ -1,4 +1,17 @@
-/* Full-screen rotating wallpaper layer & frosted glass shell */
+/* Full-screen rotating wallpaper layer & shared frosted glass tokens */
+
+:root {
+  --wallpaper-glass-bg: rgba(255, 255, 255, 0.3);
+  --wallpaper-glass-blur: blur(10px) saturate(140%);
+  --wallpaper-glass-border: rgba(255, 255, 255, 0.56);
+  --wallpaper-glass-inner-bg: rgba(255, 255, 255, 0.36);
+}
+
+.dark {
+  --wallpaper-glass-bg: rgba(18, 19, 24, 0.3);
+  --wallpaper-glass-border: rgba(255, 255, 255, 0.14);
+  --wallpaper-glass-inner-bg: rgba(255, 255, 255, 0.06);
+}
 
 .wallpaper-stage {
   position: fixed;
@@ -59,22 +72,59 @@
 }
 
 /* Keep vendor prefix BEFORE standard property so LightningCSS preserves both for Safari and Chrome. */
+.wallpaper-glass-shell,
+.wallpaper-glass-dock {
+  background-color: var(--wallpaper-glass-bg);
+  -webkit-backdrop-filter: var(--wallpaper-glass-blur);
+  backdrop-filter: var(--wallpaper-glass-blur);
+  border-color: var(--wallpaper-glass-border);
+}
+
 .wallpaper-glass-shell {
-  background-color: rgba(255, 255, 255, 0.72);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  backdrop-filter: blur(20px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.56);
+  border-width: 1px;
+  border-style: solid;
   box-shadow:
     0 20px 60px -24px rgba(15, 23, 42, 0.22),
     inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .dark .wallpaper-glass-shell {
-  background-color: rgba(18, 19, 24, 0.72);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  backdrop-filter: blur(20px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
   box-shadow:
     0 24px 64px -20px rgba(0, 0, 0, 0.58),
     inset 0 1px 0 rgba(255, 255, 255, 0.09);
+}
+
+.wallpaper-glass-dock {
+  box-shadow:
+    0 12px 32px -12px rgba(15, 23, 42, 0.22),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.dark .wallpaper-glass-dock {
+  box-shadow:
+    0 14px 36px -10px rgba(0, 0, 0, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+/* Keep nested cards and Dock buttons subtly translucent so they harmonize with the outer glass. */
+.wallpaper-glass-shell .backdrop-blur-md,
+.wallpaper-glass-dock .rounded-3xl {
+  background-color: var(--wallpaper-glass-inner-bg);
+}
+
+/* Soften and slim the Hero avatar border (~30% of original 4px ring) into a subtle diffused halo. */
+.wallpaper-glass-shell #hero .ring-4 {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.38),
+    0 0 8px 0 rgba(255, 255, 255, 0.35),
+    0 8px 20px -10px rgba(15, 23, 42, 0.2);
+}
+
+.dark .wallpaper-glass-shell #hero .ring-4 {
+  border-color: transparent;
+  box-shadow:
+    0 0 0 3px rgba(255, 255, 255, 0.14),
+    0 0 8px 0 rgba(0, 0, 0, 0.36),
+    0 8px 22px -8px rgba(0, 0, 0, 0.5);
 }

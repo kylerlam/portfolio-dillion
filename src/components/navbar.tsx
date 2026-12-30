@@ -19,7 +19,7 @@ export default function Navbar() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
-      <Dock className="pointer-events-auto relative z-50 mx-auto flex h-14 w-fit gap-2 border bg-card/85 p-2 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-3xl">
+      <Dock className="wallpaper-glass-dock pointer-events-auto relative z-50 mx-auto flex h-14 w-fit gap-2 border bg-card/85 p-2 shadow-[0_0_10px_3px] shadow-primary/5 backdrop-blur-3xl">
         {DATA.navbar.map((item) => {
           const isExternal = item.href.startsWith("http");
           const label = item.href === "/" ? t.home : t.blog;
