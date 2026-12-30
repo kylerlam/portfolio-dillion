@@ -13,9 +13,27 @@ import { DATA } from "@/data/resume";
 import { useLanguage } from "@/features/i18n/language-provider";
 import { LanguageToggle } from "@/features/i18n/language-toggle";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Navbar() {
   const { t } = useLanguage();
+  const pathname = usePathname();
+
+  function handleNavClick(
+    event: React.MouseEvent<HTMLAnchorElement>,
+    href: string
+  ) {
+    if (href === "/" && pathname === "/") {
+      event.preventDefault();
+      const prefersReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+      ).matches;
+      window.scrollTo({
+        top: 0,
+        behavior: prefersReducedMotion ? "auto" : "smooth",
+      });
+    }
+  }
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-4 z-30">
@@ -38,7 +56,11 @@ export default function Navbar() {
                     </DockIcon>
                   </a>
                 ) : (
-                  <Link href={item.href} aria-label={label}>
+                  <Link
+                    href={item.href}
+                    aria-label={label}
+                    onClick={(event) => handleNavClick(event, item.href)}
+                  >
                     <DockIcon className="size-full cursor-pointer rounded-3xl border border-border bg-background/80 p-0 text-muted-foreground backdrop-blur-3xl transition-colors hover:bg-muted hover:text-foreground">
                       <item.icon className="size-full overflow-hidden rounded-sm object-contain" />
                     </DockIcon>
