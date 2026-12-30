@@ -10,23 +10,33 @@ const SUPPORTED_EXTENSIONS = new Set([
   ".svg",
 ]);
 
-/**
- * Automatically scans `public/wallpapers/` at build time so adding or removing
- * wallpapers never requires editing source code.
- */
-export function getWallpaperPaths(): string[] {
-  const wallpapersDir = path.join(process.cwd(), "public", "wallpapers");
-  if (!fs.existsSync(wallpapersDir)) {
+function scanFolder(dirPath: string, urlPrefix: string): string[] {
+  if (!fs.existsSync(dirPath)) {
     return [];
   }
 
   return fs
-    .readdirSync(wallpapersDir)
+    .readdirSync(dirPath, { withFileTypes: true })
     .filter((entry) => {
-      if (entry.startsWith(".")) return false;
-      const extension = path.extname(entry).toLowerCase();
+      if (!entry.isFile() || entry.name.startsWith(".")) return false;
+      const extension = path.extname(entry.name).toLowerCase();
       return SUPPORTED_EXTENSIONS.has(extension);
     })
+    .map((entry) => entry.name)
     .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }))
-    .map((filename) => `/wallpapers/${filename}`);
+    .map((filename) => `${urlPrefix}/${filename}`);
+}
+
+/**
+ * Automatically scans `public/wallpapers/` plus optional `light/` and `dark/`
+ * subfolders at build time so adding or removing wallpapers never requires
+ * editing source code.
+ */
+export function getWallpaperPaths(): string[] {
+  const baseDir = path.join(process.cwd(), "public", "wallpapers");
+  return [
+    ...scanFolder(path.join(baseDir, "light"), "/wallpapers/light"),
+    ...scanFolder(path.join(baseDir, "dark"), "/wallpapers/dark"),
+    ...scanFolder(baseDir, "/wallpapers"),
+  ];
 }

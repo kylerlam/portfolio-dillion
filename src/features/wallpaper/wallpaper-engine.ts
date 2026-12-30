@@ -26,6 +26,29 @@ function createSeededRng(seed: number): () => number {
   };
 }
 
+function getThemePool(
+  wallpapers: readonly string[],
+  theme: WallpaperTheme
+): readonly string[] {
+  const themePrefix = `/wallpapers/${theme}/`;
+  const themePool = wallpapers.filter((item) => item.startsWith(themePrefix));
+  if (themePool.length > 0) {
+    return themePool;
+  }
+
+  // Fall back to root-level universal wallpapers if no theme-specific folder has images.
+  const sharedPool = wallpapers.filter(
+    (item) =>
+      !item.startsWith("/wallpapers/light/") &&
+      !item.startsWith("/wallpapers/dark/")
+  );
+  if (sharedPool.length > 0) {
+    return sharedPool;
+  }
+
+  return wallpapers;
+}
+
 function resolveFixedWallpaper(
   wallpapers: readonly string[],
   fixedFilename: WallpaperFixedSelection,
@@ -33,6 +56,7 @@ function resolveFixedWallpaper(
 ): string | null {
   if (!fixedFilename) return null;
 
+  const otherTheme: WallpaperTheme = theme === "dark" ? "light" : "dark";
   const candidates =
     typeof fixedFilename === "string"
       ? [fixedFilename]
@@ -42,9 +66,18 @@ function resolveFixedWallpaper(
 
   for (const candidate of candidates) {
     if (!candidate) continue;
-    const expectedPath = `/wallpapers/${candidate}`;
-    if (wallpapers.includes(expectedPath)) {
-      return expectedPath;
+    const cleaned = candidate.replace(/^\/+/, "");
+    const pathsToTry = cleaned.includes("/")
+      ? [`/wallpapers/${cleaned}`]
+      : [
+          `/wallpapers/${theme}/${cleaned}`,
+          `/wallpapers/${cleaned}`,
+          `/wallpapers/${otherTheme}/${cleaned}`,
+        ];
+    for (const expectedPath of pathsToTry) {
+      if (wallpapers.includes(expectedPath)) {
+        return expectedPath;
+      }
     }
   }
   return null;
@@ -99,20 +132,20 @@ export function selectActiveWallpaper(
     }
   }
 
+  const pool = getThemePool(wallpapers, theme);
   const periodIndex = getPeriodIndex(
     config.period,
     config.timeZoneOffsetHours,
     now
   );
 
-  if (config.mode === "random" && wallpapers.length > 1) {
-    // Shuffle in non-repeating cycles so each wallpaper appears once per cycle.
-    const cycle = Math.floor(periodIndex / wallpapers.length);
+  if (config.mode === "random" && pool.length > 1) {
+    // Shuffle in non-repeating cycles with a shared seed so paired light/dark folders stay aligned.
+    const cycle = Math.floor(periodIndex / pool.length);
     const offsetInCycle =
-      ((periodIndex % wallpapers.length) + wallpapers.length) %
-      wallpapers.length;
+      ((periodIndex % pool.length) + pool.length) % pool.length;
     const rng = createSeededRng(hashString(`${config.seed}:${cycle}`));
-    const shuffled = [...wallpapers];
+    const shuffled = [...pool];
     for (let i = shuffled.length - 1; i > 0; i -= 1) {
       const j = Math.floor(rng() * (i + 1));
       [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
@@ -120,7 +153,6 @@ export function selectActiveWallpaper(
     return shuffled[offsetInCycle];
   }
 
-  const index =
-    ((periodIndex % wallpapers.length) + wallpapers.length) % wallpapers.length;
-  return wallpapers[index];
+  const index = ((periodIndex % pool.length) + pool.length) % pool.length;
+  return pool[index];
 }
